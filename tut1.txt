@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      home: TitleSection(
+        name: 'Oeschinen Lake Campground',
+        location: 'Kandersteg, Switzerland',
+      ),
+    );
+  }
+}
+
+class TitleSection extends StatelessWidget {
+  const TitleSection({super.key, required this.name, required this.location});
+
+  final String name;
+  final String location;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Flutter Layout Demo')),
+      body: Padding(
+        // Pads the entire row edge by 12 pixels
+        padding: const EdgeInsets.all(30.0),
+        child: Row(
+          children: [
+            // Expanded stretches the Column to use all remaining horizontal space
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                // Aligns the column children at the start of the row
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Adds space between the rows of text using Padding
+                  Padding(
+                    padding: const EdgeInsets.only(top: 18.0),
+                    child: Text(
+                      name,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  Text(
+                    location,
+                    style: TextStyle(color: Colors.grey[500]),
+                  ),
+                ],
+              ),
+            ),
+            // The title row ends with a red star icon and the text 41
+            Icon(
+              Icons.star,
+              color: Colors.red[500],
+            ),
+            const Text('41'),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+-----------------------------------------------------------
+

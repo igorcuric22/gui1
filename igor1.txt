@@ -1,0 +1,497 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: const MyListPage(),  // your existing page
+    );
+  }
+}
+
+class MyListPage extends StatefulWidget {
+  const MyListPage({super.key});
+
+  @override
+  State<MyListPage> createState() => _MyListPageState();
+}
+
+class _MyListPageState extends State<MyListPage> {
+  final List<String> items = List.generate(50, (i) => 'Item ${i + 1}');
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Flutter List Example')),
+      body: ListView.builder(
+        itemCount: items.length,
+        itemBuilder: (context, index) {
+          return Card(
+            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            child: ListTile(
+              leading: CircleAvatar(child: Text('${index + 1}')),
+              title: Text(items[index]),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Tapped ${items[index]}')),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+-------------------------------------------------------------
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Fruit List',
+      theme: ThemeData(primarySwatch: Colors.green),
+      home: const FruitListPage(),
+    );
+  }
+}
+
+class FruitListPage extends StatefulWidget {
+  const FruitListPage({super.key});
+
+  @override
+  State<FruitListPage> createState() => _FruitListPageState();
+}
+
+class _FruitListPageState extends State<FruitListPage> {
+  // 👇 The list of 5 fruits
+  final List<String> fruits = [
+    'Apple 🍎',
+    'Banana 🍌',
+    'Orange 🍊',
+    'Strawberry 🍓',
+    'Watermelon 🍉',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('My Fruit List'),
+        backgroundColor: Colors.green,
+      ),
+      body: ListView.builder(
+        itemCount: fruits.length, // 5 items
+        itemBuilder: (context, index) {
+          return Card(
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundColor: Colors.green.shade100,
+                child: Text(
+                  '${index + 1}', // Shows 1, 2, 3, 4, 5
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+              title: Text(
+                fruits[index],
+                style: const TextStyle(fontSize: 18),
+              ),
+              trailing: const Icon(Icons.favorite, color: Colors.red),
+              onTap: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('You tapped ${fruits[index]}'),
+                    duration: const Duration(seconds: 1),
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+-----------------------------------------------------------
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: const SimpleScreen(),
+    );
+  }
+}
+
+class SimpleScreen extends StatefulWidget {
+  const SimpleScreen({super.key});
+
+  @override
+  State<SimpleScreen> createState() => _SimpleScreenState();
+}
+
+class _SimpleScreenState extends State<SimpleScreen> {
+  // 1️⃣ Controller to read text from the input field
+  final TextEditingController _controller = TextEditingController();
+
+  // 2️⃣ Variable to store the displayed text
+  String _displayText = 'Hello!';
+
+  // 3️⃣ Function called when the button is pressed
+  void _updateText() {
+    setState(() {
+      // If the field is empty, show a fallback message
+      _displayText = _controller.text.isNotEmpty ? _controller.text : 'Nothing typed';
+    });
+  }
+
+  @override
+  void dispose() {
+    // 4️⃣ Clean up the controller (prevents memory leaks)
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Text + Controller + Button')),
+      body: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // 📄 The Text widget (displays output)
+            Text(
+              _displayText,
+              style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+            ),
+
+            const SizedBox(height: 30),
+
+            // 📝 The TextField (connected to the controller)
+            TextField(
+              controller: _controller,
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: 'Type something...',
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // 🔘 The Button (triggers the update)
+            ElevatedButton(
+              onPressed: _updateText,
+              child: const Text('Show my text'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+---------------------------------------------------------------
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: const SimpleScreen(),
+    );
+  }
+}
+
+class SimpleScreen extends StatefulWidget {
+  const SimpleScreen({super.key});
+
+  @override
+  State<SimpleScreen> createState() => _SimpleScreenState();
+}
+
+class _SimpleScreenState extends State<SimpleScreen> {
+  // 1️⃣ Controller to read text from the input field
+  final TextEditingController _controller = TextEditingController();
+
+  // 2️⃣ Variable to store the displayed text
+  String _displayText = 'Hello!';
+
+  // 3️⃣ Function called when the button is pressed
+  void _updateText() {
+    setState(() {
+      // If the field is empty, show a fallback message
+      _displayText = _controller.text.isNotEmpty ? _controller.text : 'Nothing typed';
+    });
+  }
+
+  @override
+  void dispose() {
+    // 4️⃣ Clean up the controller (prevents memory leaks)
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Text + Controller + Button')),
+      body: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // 📄 The Text widget (displays output)
+              // 🟢 Added margin around the Text widget
+            Container(
+                margin: const EdgeInsets.all(30.0),
+                padding: const EdgeInsets.all(16.0),
+                decoration: BoxDecoration(
+                  color: Colors.blue.shade100, // ✅ moved here
+                  border: Border.all(color: Colors.red, width: 3),
+                ),
+                child: Text(
+                  _displayText,
+                  style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+                ),
+              ),
+             
+
+            const SizedBox(height: 30),
+
+            // 📝 The TextField (connected to the controller)
+            TextField(
+              controller: _controller,
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: 'Type something...',
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // 🔘 The Button (triggers the update)
+            ElevatedButton(
+              onPressed: _updateText,
+              child: const Text('Show my text'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+----------------------------------------------------------------
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Margin & Border Demo',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: const SimpleScreen(),
+    );
+  }
+}
+
+class SimpleScreen extends StatefulWidget {
+  const SimpleScreen({super.key});
+
+  @override
+  State<SimpleScreen> createState() => _SimpleScreenState();
+}
+
+class _SimpleScreenState extends State<SimpleScreen> {
+  // Controller to read text from the input field
+  final TextEditingController _controller = TextEditingController();
+
+  // Variable to store the displayed text
+  String _displayText = 'Hello!';
+
+  // Function called when the button is pressed
+  void _updateText() {
+    setState(() {
+      _displayText = _controller.text.isNotEmpty ? _controller.text : 'Nothing typed';
+    });
+  }
+
+  @override
+  void dispose() {
+    // Clean up the controller (prevents memory leaks)
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Margin + Border + Padding'),
+      ),
+      // 👇 Parent container with grey background to make the margin visible
+      body: Container(
+        color: Colors.grey.shade200, // Parent background
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // 📄 The widget with margin, border, background, and padding
+            Container(
+              // 🟢 OUTSIDE margin (space between this container and others)
+              margin: const EdgeInsets.all(30.0),
+              // 🟢 INSIDE padding (space between border and content)
+              padding: const EdgeInsets.all(16.0),
+              // 🟢 Decoration combines background and border
+              decoration: BoxDecoration(
+                color: Colors.blue.shade100, // Background color
+                border: Border.all(color: Colors.red, width: 3), // Red border
+                borderRadius: BorderRadius.circular(12), // Optional rounded corners
+              ),
+              child: Text(
+                _displayText,
+                style: const TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 30),
+
+            // 📝 The TextField (connected to the controller)
+            TextField(
+              controller: _controller,
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: 'Type something...',
+                filled: true,
+                fillColor: Colors.white,
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // 🔘 The Button (triggers the update)
+            ElevatedButton(
+              onPressed: _updateText,
+              child: const Text('Show my text'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+-----------------------------------------------------
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      home: TitleSection(
+        name: 'Tuscany',
+        location: 'Italy',
+      ),
+    );
+  }
+}
+
+class TitleSection extends StatelessWidget {
+  const TitleSection({super.key, required this.name, required this.location});
+
+  final String name;
+  final String location;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Flutter List Example')),
+      body: Padding(
+        padding: const EdgeInsets.all(32.0), // Added padding for better presentation
+        child: Row(
+          children: [
+            /*1*/
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  /*2*/
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(
+                      name,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  Text(
+                    location, 
+                    style: TextStyle(color: Colors.grey[500]),
+                  ),
+                ],
+              ),
+            ),
+            /*3*/
+            Icon(Icons.star, color: Colors.red[500]),
+            const Text('41'),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+--------------------------------------------------------------
+
+
+      
